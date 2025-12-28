@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Math clipboard</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        padding: 12px;
+        font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+        font-size: 14px;
+        min-width: 280px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        border: 1px solid #c9c9c9;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        font-family: "IBM Plex Mono", "Courier New", monospace;
+      }
+      textarea {
+        min-height: 54px;
+        resize: vertical;
+      }
+      button {
+        width: 100%;
+        padding: 8px;
+        border: none;
+        border-radius: 6px;
+        background: #1c6b6b;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        margin-bottom: 8px;
+      }
+      .secondary {
+        background: #efefef;
+        color: #222;
+      }
+      .status {
+        margin-top: 6px;
+        font-size: 12px;
+        color: #444;
+        min-height: 16px;
+      }
+      .hint {
+        margin-top: 6px;
+        font-size: 11px;
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <label for="query">Expression to convert</label>
+    <input id="query" type="text" placeholder="e.g. \\Psi or \\psi \\gamma" />
+
+    <label for="output">Converted output</label>
+    <textarea id="output" readonly></textarea>
+
+    <button id="convert">Convert + Copy</button>
+    <button id="manage" class="secondary">Manage dictionary</button>
+
+    <div class="status" id="status"></div>
+    <div class="hint">Case-sensitive keys. Uses your custom dictionary.</div>
+
+    <script src="dictionary.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

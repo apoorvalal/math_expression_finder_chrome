@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Math dictionary</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Math dictionary</h1>
+      <p>Case-sensitive key/value pairs used to convert \Name tokens.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Add entry</h2>
+      <div class="row">
+        <input id="add-key" type="text" placeholder="Key (e.g. Psi)" />
+        <input id="add-value" type="text" placeholder="Value (e.g. Ψ)" />
+        <button id="add">Add</button>
+      </div>
+      <div class="status" id="status"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Entries</h2>
+      <div class="list" id="list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Export / Import</h2>
+      <textarea id="json" spellcheck="false"></textarea>
+      <div class="row">
+        <button id="export" class="secondary">Export JSON</button>
+        <button id="import">Import JSON</button>
+      </div>
+      <div class="hint">Import replaces the entire dictionary.</div>
+    </section>
+
+    <script src="dictionary.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
